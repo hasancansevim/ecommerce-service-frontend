@@ -1,59 +1,125 @@
-# EcommerceServiceFrontend
+# 🛍️ E-Commerce Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.7.
+A modern, professional e-commerce frontend built with Angular 20, featuring a clean architecture, beautiful UI/UX, and fake data services for development.
 
-## Development server
+## 🏗️ Architecture
 
-To start a local development server, run:
+This project follows **Feature-Based Architecture** with clear separation of concerns:
 
-```bash
-ng serve
+```
+src/
+├── app/
+│   ├── core/                    # Core services, models, and utilities
+│   │   ├── models/              # TypeScript interfaces/models
+│   │   └── services/            # Business logic services (fake data)
+│   ├── shared/                   # Shared components and layouts
+│   │   ├── components/          # Reusable UI components
+│   │   └── layouts/             # Layout components
+│   └── features/                 # Feature modules
+│       ├── home/                 # Home page
+│       ├── products/             # Product listing & search
+│       ├── product-detail/        # Product detail page
+│       ├── cart/                  # Shopping cart
+│       ├── checkout/              # Checkout process
+│       └── auth/                  # Authentication (login/register)
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## ✨ Features
 
-## Code scaffolding
+- 🎨 **Modern UI/UX** - Professional, responsive design
+- 🏗️ **Clean Architecture** - Feature-based structure
+- 🛒 **Shopping Cart** - Add, update, remove items
+- 🔍 **Product Search** - Search and filter products
+- 👤 **User Authentication** - Login and registration (fake)
+- 📱 **Responsive Design** - Mobile-first approach
+- ⚡ **Performance** - Optimized with lazy loading
+- 🎯 **Type Safety** - Full TypeScript support
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 🚀 Getting Started
 
-```bash
-ng generate component component-name
-```
+### Prerequisites
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- Node.js 18+ and npm
+- Angular CLI 20+
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+### Installation
 
 ```bash
-ng test
+# Install dependencies
+npm install
+
+# Start development server
+npm start
+
+# Build for production
+npm run build
 ```
 
-## Running end-to-end tests
+The application will be available at `http://localhost:4200`
 
-For end-to-end (e2e) testing, run:
+## 📦 Fake Data Services
 
-```bash
-ng e2e
-```
+All services use fake data for development:
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+- **ProductService** - Product listing, search, categories
+- **CartService** - Shopping cart operations
+- **AuthService** - User authentication (accepts any credentials)
+- **OrderService** - Order creation and management
 
-## Additional Resources
+## 🎨 Design System
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Colors
+- Primary: `#6366f1` (Indigo)
+- Accent: `#ef4444` (Red)
+- Text Primary: `#1f2937` (Gray-800)
+- Text Secondary: `#6b7280` (Gray-500)
+
+### Components
+- Header with search, navigation, cart, and user menu
+- Footer with links and social media
+- Product cards with discount badges
+- Loading states
+- Empty states
+- Form inputs with validation
+
+## 📱 Pages
+
+- **Home** (`/`) - Hero section, categories, featured products
+- **Products** (`/products`) - Product listing with filters
+- **Product Detail** (`/products/:id`) - Product details and add to cart
+- **Cart** (`/cart`) - Shopping cart management
+- **Checkout** (`/checkout`) - Order placement form
+- **Login** (`/auth/login`) - User login
+- **Register** (`/auth/register`) - User registration
+
+## 🔧 Development
+
+### Adding New Features
+
+1. Create feature folder in `src/app/features/`
+2. Create components with standalone architecture
+3. Add routes in `src/app/app.routes.ts`
+4. Use shared components from `src/app/shared/`
+
+### Styling
+
+- Global styles: `src/styles.scss`
+- Component styles: Component-specific `.scss` files
+- CSS Variables: Defined in `:root` in `styles.scss`
+
+## 🎯 Next Steps
+
+To connect to your Go backend:
+
+1. Replace fake services in `src/app/core/services/` with HTTP calls
+2. Update models to match backend API responses
+3. Add HTTP interceptors for authentication
+4. Configure API base URL in environment files
+
+## 📄 License
+
+MIT License
+
+---
+
+Built with ❤️ using Angular 20
