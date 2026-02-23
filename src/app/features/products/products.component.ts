@@ -6,13 +6,20 @@ import { Product, Category } from '../../core/models/product.model';
 import { ProductCardComponent } from '../../shared/components/product-card/product-card.component';
 import { LoadingComponent } from '../../shared/components/loading/loading.component';
 import { EmptyStateComponent } from '../../shared/components/empty-state/empty-state.component';
+import { CategoryService } from '../../core/services/category.service';
 
 @Component({
   selector: 'app-products',
   standalone: true,
-  imports: [CommonModule, RouterModule, ProductCardComponent, LoadingComponent, EmptyStateComponent],
+  imports: [
+    CommonModule,
+    RouterModule,
+    ProductCardComponent,
+    LoadingComponent,
+    EmptyStateComponent,
+  ],
   templateUrl: './products.component.html',
-  styleUrl: './products.component.scss'
+  styleUrl: './products.component.scss',
 })
 export class ProductsComponent implements OnInit {
   products: Product[] = [];
@@ -24,12 +31,13 @@ export class ProductsComponent implements OnInit {
 
   constructor(
     private productService: ProductService,
+    private categoryService: CategoryService,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
   ) {}
 
   ngOnInit(): void {
-    this.route.queryParams.subscribe(params => {
+    this.route.queryParams.subscribe((params) => {
       this.searchQuery = params['q'] || '';
       this.selectedCategory = params['category'] ? +params['category'] : null;
       this.loadProducts();
@@ -40,23 +48,23 @@ export class ProductsComponent implements OnInit {
 
   loadProducts(): void {
     this.isLoading = true;
-    this.productService.getProducts().subscribe({
+    this.productService.getAll().subscribe({
       next: (products) => {
-        this.products = products;
+        this.products = products.data;
         this.applyFilters();
         this.isLoading = false;
       },
       error: () => {
         this.isLoading = false;
-      }
+      },
     });
   }
 
   loadCategories(): void {
-    this.productService.getCategories().subscribe({
+    this.categoryService.getAll().subscribe({
       next: (categories) => {
-        this.categories = categories;
-      }
+        this.categories = categories.data;
+      },
     });
   }
 
@@ -64,14 +72,15 @@ export class ProductsComponent implements OnInit {
     let filtered = [...this.products];
 
     if (this.searchQuery) {
-      filtered = filtered.filter(p =>
-        p.name.toLowerCase().includes(this.searchQuery.toLowerCase()) ||
-        p.description?.toLowerCase().includes(this.searchQuery.toLowerCase())
+      filtered = filtered.filter(
+        (p) =>
+          p.name.toLowerCase().includes(this.searchQuery.toLowerCase()) ||
+          p.description?.toLowerCase().includes(this.searchQuery.toLowerCase()),
       );
     }
 
     if (this.selectedCategory) {
-      filtered = filtered.filter(p => p.categoryId === this.selectedCategory);
+      filtered = filtered.filter((p) => p.categoryId === this.selectedCategory);
     }
 
     this.filteredProducts = filtered;
@@ -81,7 +90,7 @@ export class ProductsComponent implements OnInit {
     this.selectedCategory = categoryId;
     this.router.navigate(['/products'], {
       queryParams: { category: categoryId || null },
-      queryParamsHandling: 'merge'
+      queryParamsHandling: 'merge',
     });
     this.applyFilters();
   }
@@ -90,7 +99,7 @@ export class ProductsComponent implements OnInit {
     this.searchQuery = query;
     this.router.navigate(['/products'], {
       queryParams: { q: query || null },
-      queryParamsHandling: 'merge'
+      queryParamsHandling: 'merge',
     });
     this.applyFilters();
   }

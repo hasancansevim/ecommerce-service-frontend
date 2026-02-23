@@ -9,7 +9,7 @@ import { CartService } from '../../../core/services/cart.service';
   standalone: true,
   imports: [CommonModule, RouterModule],
   templateUrl: './product-card.component.html',
-  styleUrl: './product-card.component.scss'
+  styleUrl: './product-card.component.scss',
 })
 export class ProductCardComponent {
   @Input() product!: Product;
@@ -28,13 +28,15 @@ export class ProductCardComponent {
       },
       error: () => {
         this.isAddingToCart = false;
-      }
+      },
     });
   }
 
   get discountPercentage(): number {
     if (this.product.basePrice > this.product.price) {
-      return Math.round(((this.product.basePrice - this.product.price) / this.product.basePrice) * 100);
+      return Math.round(
+        ((this.product.basePrice - this.product.price) / this.product.basePrice) * 100,
+      );
     }
     return 0;
   }

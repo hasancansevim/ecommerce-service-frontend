@@ -11,7 +11,7 @@ import { LoadingComponent } from '../../shared/components/loading/loading.compon
   standalone: true,
   imports: [CommonModule, RouterModule, LoadingComponent],
   templateUrl: './product-detail.component.html',
-  styleUrl: './product-detail.component.scss'
+  styleUrl: './product-detail.component.scss',
 })
 export class ProductDetailComponent implements OnInit {
   product: Product | null = null;
@@ -24,7 +24,7 @@ export class ProductDetailComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private productService: ProductService,
-    private cartService: CartService
+    private cartService: CartService,
   ) {}
 
   ngOnInit(): void {
@@ -36,14 +36,14 @@ export class ProductDetailComponent implements OnInit {
 
   loadProduct(id: number): void {
     this.isLoading = true;
-    this.productService.getProductById(id).subscribe({
+    this.productService.getById(id).subscribe({
       next: (product) => {
-        this.product = product || null;
+        this.product = product.data[0] || null;
         this.isLoading = false;
       },
       error: () => {
         this.isLoading = false;
-      }
+      },
     });
   }
 
@@ -70,7 +70,7 @@ export class ProductDetailComponent implements OnInit {
       },
       error: () => {
         this.isAddingToCart = false;
-      }
+      },
     });
   }
 
@@ -86,7 +86,9 @@ export class ProductDetailComponent implements OnInit {
   get discountPercentage(): number {
     if (!this.product) return 0;
     if (this.product.basePrice > this.product.price) {
-      return Math.round(((this.product.basePrice - this.product.price) / this.product.basePrice) * 100);
+      return Math.round(
+        ((this.product.basePrice - this.product.price) / this.product.basePrice) * 100,
+      );
     }
     return 0;
   }

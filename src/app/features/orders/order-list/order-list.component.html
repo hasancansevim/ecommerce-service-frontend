@@ -1,0 +1,44 @@
+<div class="orders-page">
+    <div class="container">
+        <h1 class="page-title">Siparişlerim</h1>
+
+        <div class="orders-list">
+            @for (order of orders(); track order.id) {
+            <div class="order-card">
+                <div class="order-header">
+                    <div class="header-left">
+                        <span class="order-number">Sipariş #{{ order.id }}</span>
+                        <span class="order-date">{{ order.date | date:'dd MMMM yyyy' }}</span>
+                    </div>
+                    <div class="header-right">
+                        <span class="order-total">{{ order.total | currency:'TRY':'symbol-narrow':'1.2-2' }}</span>
+                        <span class="status-badge" [ngClass]="getStatusColor(order.status)">
+                            {{ order.status }}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="order-body">
+                    <div class="product-previews">
+                        @for (item of order.items; track $index) {
+                        <div class="product-thumb" [title]="item.name">
+                            <img [src]="item.image" [alt]="item.name">
+                        </div>
+                        }
+                        @if (order.itemCount > order.items.length) {
+                        <div class="more-items">+{{ order.itemCount - order.items.length }}</div>
+                        }
+                    </div>
+
+                    <a routerLink="/orders/{{ order.id }}" class="btn-detail">
+                        Detayları Gör
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 18l6-6-6-6" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</div>

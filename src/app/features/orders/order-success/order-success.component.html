@@ -1,0 +1,24 @@
+<div class="success-page">
+    <div class="container">
+        <div class="success-card">
+            <div class="success-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+
+            <h1 class="title">Siparişiniz Alındı!</h1>
+            <p class="message">Teşekkür ederiz. Siparişiniz başarıyla oluşturuldu ve hazırlanmaya başlandı.</p>
+
+            <div class="order-info">
+                <span class="label">Sipariş Numarası:</span>
+                <span class="value">#{{ orderNumber }}</span>
+            </div>
+
+            <div class="actions">
+                <a routerLink="/orders" class="btn btn-outline">Siparişimi Görüntüle</a>
+                <a routerLink="/" class="btn btn-primary">Alışverişe Devam Et</a>
+            </div>
+        </div>
+    </div>
+</div>

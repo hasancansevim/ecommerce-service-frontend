@@ -5,7 +5,7 @@ import { Cart, CartItem } from '../models/cart.model';
 import { User } from '../models/user.model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class FakeDataService {
   private products: Product[] = [
@@ -20,7 +20,7 @@ export class FakeDataService {
       storeId: 1,
       categoryId: 1,
       description: 'Powerful laptop for professionals with M3 Max chip',
-      imageUrl: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800'
+      image_url: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800',
     },
     {
       id: 2,
@@ -33,7 +33,7 @@ export class FakeDataService {
       storeId: 1,
       categoryId: 2,
       description: 'Latest iPhone with titanium design and A17 Pro chip',
-      imageUrl: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=800'
+      image_url: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=800',
     },
     {
       id: 3,
@@ -46,7 +46,7 @@ export class FakeDataService {
       storeId: 2,
       categoryId: 3,
       description: 'Premium noise-cancelling wireless headphones',
-      imageUrl: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800'
+      image_url: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800',
     },
     {
       id: 4,
@@ -59,7 +59,7 @@ export class FakeDataService {
       storeId: 2,
       categoryId: 4,
       description: 'Crystal clear 4K QLED display with smart features',
-      imageUrl: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800'
+      image_url: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=800',
     },
     {
       id: 5,
@@ -72,7 +72,7 @@ export class FakeDataService {
       storeId: 3,
       categoryId: 5,
       description: 'Comfortable running shoes with air cushioning',
-      imageUrl: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800'
+      image_url: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800',
     },
     {
       id: 6,
@@ -85,7 +85,7 @@ export class FakeDataService {
       storeId: 3,
       categoryId: 6,
       description: 'Professional mirrorless camera with 45MP sensor',
-      imageUrl: 'https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?w=800'
+      image_url: 'https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?w=800',
     },
     {
       id: 7,
@@ -98,7 +98,7 @@ export class FakeDataService {
       storeId: 1,
       categoryId: 1,
       description: 'Premium Windows laptop with OLED display',
-      imageUrl: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800'
+      image_url: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800',
     },
     {
       id: 8,
@@ -111,8 +111,8 @@ export class FakeDataService {
       storeId: 1,
       categoryId: 7,
       description: 'Latest smartwatch with advanced health features',
-      imageUrl: 'https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=800'
-    }
+      image_url: 'https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=800',
+    },
   ];
 
   private categories: Category[] = [
@@ -122,13 +122,31 @@ export class FakeDataService {
     { id: 4, name: 'TVs', description: 'Smart TVs and displays', isActive: true },
     { id: 5, name: 'Shoes', description: 'Footwear for all occasions', isActive: true },
     { id: 6, name: 'Cameras', description: 'Professional photography equipment', isActive: true },
-    { id: 7, name: 'Wearables', description: 'Smartwatches and fitness trackers', isActive: true }
+    { id: 7, name: 'Wearables', description: 'Smartwatches and fitness trackers', isActive: true },
   ];
 
   private stores: Store[] = [
-    { id: 1, name: 'TechStore', slug: 'techstore', description: 'Premium tech products', contactEmail: 'info@techstore.com' },
-    { id: 2, name: 'ElectroHub', slug: 'electrohub', description: 'Electronics and gadgets', contactEmail: 'support@electrohub.com' },
-    { id: 3, name: 'GlobalShop', slug: 'globalshop', description: 'Everything you need', contactEmail: 'hello@globalshop.com' }
+    {
+      id: 1,
+      name: 'TechStore',
+      slug: 'techstore',
+      description: 'Premium tech products',
+      contactEmail: 'info@techstore.com',
+    },
+    {
+      id: 2,
+      name: 'ElectroHub',
+      slug: 'electrohub',
+      description: 'Electronics and gadgets',
+      contactEmail: 'support@electrohub.com',
+    },
+    {
+      id: 3,
+      name: 'GlobalShop',
+      slug: 'globalshop',
+      description: 'Everything you need',
+      contactEmail: 'hello@globalshop.com',
+    },
   ];
 
   private currentUser: User | null = null;
@@ -140,19 +158,20 @@ export class FakeDataService {
   }
 
   getProductById(id: number): Product | undefined {
-    return this.products.find(p => p.id === id);
+    return this.products.find((p) => p.id === id);
   }
 
   getProductsByCategory(categoryId: number): Product[] {
-    return this.products.filter(p => p.categoryId === categoryId);
+    return this.products.filter((p) => p.categoryId === categoryId);
   }
 
   searchProducts(query: string): Product[] {
     const lowerQuery = query.toLowerCase();
-    return this.products.filter(p =>
-      p.name.toLowerCase().includes(lowerQuery) ||
-      p.description?.toLowerCase().includes(lowerQuery) ||
-      p.slug.toLowerCase().includes(lowerQuery)
+    return this.products.filter(
+      (p) =>
+        p.name.toLowerCase().includes(lowerQuery) ||
+        p.description?.toLowerCase().includes(lowerQuery) ||
+        p.slug.toLowerCase().includes(lowerQuery),
     );
   }
 
@@ -161,7 +180,7 @@ export class FakeDataService {
   }
 
   getCategoryById(id: number): Category | undefined {
-    return this.categories.find(c => c.id === id);
+    return this.categories.find((c) => c.id === id);
   }
 
   getStores(): Store[] {
@@ -169,7 +188,7 @@ export class FakeDataService {
   }
 
   getStoreById(id: number): Store | undefined {
-    return this.stores.find(s => s.id === id);
+    return this.stores.find((s) => s.id === id);
   }
 
   getCurrentUser(): User | null {
@@ -203,7 +222,7 @@ export class FakeDataService {
       this.cart.cartItems = [];
     }
 
-    const existingItem = this.cart.cartItems.find(item => item.productId === productId);
+    const existingItem = this.cart.cartItems.find((item) => item.productId === productId);
     if (existingItem) {
       existingItem.quantity += quantity;
     } else {
@@ -212,7 +231,7 @@ export class FakeDataService {
         cartId: this.cart.id,
         productId: productId,
         quantity: quantity,
-        product: product
+        product: product,
       });
     }
   }
@@ -221,14 +240,14 @@ export class FakeDataService {
     if (!this.cart?.cartItems) {
       return;
     }
-    this.cart.cartItems = this.cart.cartItems.filter(item => item.productId !== productId);
+    this.cart.cartItems = this.cart.cartItems.filter((item) => item.productId !== productId);
   }
 
   updateCartItemQuantity(productId: number, quantity: number): void {
     if (!this.cart?.cartItems) {
       return;
     }
-    const item = this.cart.cartItems.find(item => item.productId === productId);
+    const item = this.cart.cartItems.find((item) => item.productId === productId);
     if (item) {
       item.quantity = quantity;
     }
@@ -269,14 +288,14 @@ export class FakeDataService {
       status: OrderStatus.PENDING,
       createdAt: new Date(),
       updatedAt: new Date(),
-      orderItems: this.cart.cartItems.map(item => ({
+      orderItems: this.cart.cartItems.map((item) => ({
         id: Date.now() + item.id,
         orderId: Date.now(),
         productId: item.productId,
         quantity: item.quantity,
         price: item.product?.price || 0,
-        product: item.product
-      }))
+        product: item.product,
+      })),
     };
 
     this.orders.push(order);
@@ -289,6 +308,6 @@ export class FakeDataService {
   }
 
   getOrderById(id: number): Order | undefined {
-    return this.orders.find(o => o.id === id);
+    return this.orders.find((o) => o.id === id);
   }
 }
