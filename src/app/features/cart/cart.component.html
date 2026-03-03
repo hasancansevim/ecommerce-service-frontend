@@ -3,66 +3,86 @@
     <h1 class="page-title">Shopping Cart</h1>
 
     @if (isLoading) {
-    <app-loading></app-loading>
+      <app-loading></app-loading>
     } @else if (!cart || !cart.cartItems || cart.cartItems.length === 0) {
-    <app-empty-state title="Your cart is empty" message="Add some products to your cart to get started!" icon="🛒">
-      <a routerLink="/products" class="btn btn-primary">Browse Products</a>
-    </app-empty-state>
+      <app-empty-state
+        title="Your cart is empty"
+        message="Add some products to your cart to get started!"
+        icon="🛒"
+      >
+        <a routerLink="/products" class="btn btn-primary">Browse Products</a>
+      </app-empty-state>
     } @else {
-    <div class="cart-layout">
-      <div class="cart-items">
-        @for (item of cart.cartItems; track item.productId) {
-        <div class="cart-item">
-          <img [src]="item.product?.image_url || '/assets/placeholder-product.jpg'" [alt]="item.product?.name"
-            class="item-image" />
-          <div class="item-info">
-            <h3 class="item-name">{{ item.product?.name }}</h3>
-            <p class="item-price">${{ item.product?.price | number:'1.2-2' }}</p>
-          </div>
-          <div class="item-quantity">
-            <button class="quantity-btn" (click)="updateQuantity(item, item.quantity - 1)" [disabled]="isUpdating">
-              -
-            </button>
-            <span class="quantity-value">{{ item.quantity }}</span>
-            <button class="quantity-btn" (click)="updateQuantity(item, item.quantity + 1)" [disabled]="isUpdating">
-              +
-            </button>
-          </div>
-          <div class="item-total">
-            <span class="total-price">${{ getItemTotal(item) | number:'1.2-2' }}</span>
-          </div>
-          <button class="remove-btn" (click)="removeItem(item.productId)" [disabled]="isUpdating" title="Remove item">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            </svg>
-          </button>
+      <div class="cart-layout">
+        <div class="cart-items">
+          @for (item of cart.cartItems; track item.productId) {
+            <div class="cart-item">
+              <img
+                [src]="item.product?.imageUrl || '/assets/placeholder-product.jpg'"
+                [alt]="item.product?.name"
+                class="item-image"
+              />
+              <div class="item-info">
+                <h3 class="item-name">{{ item.product?.name }}</h3>
+                <p class="item-price">${{ item.product?.price | number:'1.2-2' }}</p>
+              </div>
+              <div class="item-quantity">
+                <button
+                  class="quantity-btn"
+                  (click)="updateQuantity(item, item.quantity - 1)"
+                  [disabled]="isUpdating"
+                >
+                  -
+                </button>
+                <span class="quantity-value">{{ item.quantity }}</span>
+                <button
+                  class="quantity-btn"
+                  (click)="updateQuantity(item, item.quantity + 1)"
+                  [disabled]="isUpdating"
+                >
+                  +
+                </button>
+              </div>
+              <div class="item-total">
+                <span class="total-price">${{ getItemTotal(item) | number:'1.2-2' }}</span>
+              </div>
+              <button
+                class="remove-btn"
+                (click)="removeItem(item.productId)"
+                [disabled]="isUpdating"
+                title="Remove item"
+              >
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+          }
         </div>
-        }
-      </div>
 
-      <div class="cart-summary">
-        <div class="summary-card">
-          <h3 class="summary-title">Order Summary</h3>
-          <div class="summary-row">
-            <span>Subtotal</span>
-            <span>${{ getCartTotal() | number:'1.2-2' }}</span>
+        <div class="cart-summary">
+          <div class="summary-card">
+            <h3 class="summary-title">Order Summary</h3>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span>${{ getCartTotal() | number:'1.2-2' }}</span>
+            </div>
+            <div class="summary-row">
+              <span>Shipping</span>
+              <span>Free</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-row total">
+              <span>Total</span>
+              <span>${{ getCartTotal() | number:'1.2-2' }}</span>
+            </div>
+            <a routerLink="/checkout" class="btn btn-primary btn-large checkout-btn">
+              Proceed to Checkout
+            </a>
+            <a routerLink="/products" class="continue-shopping">Continue Shopping</a>
           </div>
-          <div class="summary-row">
-            <span>Shipping</span>
-            <span>Free</span>
-          </div>
-          <div class="summary-divider"></div>
-          <div class="summary-row total">
-            <span>Total</span>
-            <span>${{ getCartTotal() | number:'1.2-2' }}</span>
-          </div>
-          <a routerLink="/checkout" class="btn btn-primary btn-large checkout-btn">
-            Proceed to Checkout
-          </a>
-          <a routerLink="/products" class="continue-shopping">Continue Shopping</a>
         </div>
       </div>
-    </div>
     }
   </div>
 </div>

@@ -23,7 +23,6 @@ export class CategoriesComponent implements OnInit {
 
   fetchCategories() {
     this.loading.set(true);
-    // Şimdilik fakeData üzerinden çalışacak, birazdan servisi güncelleyeceğiz
     this.categoryService.getAll().subscribe({
       next: (response) => {
         this.categories.set(response.data);

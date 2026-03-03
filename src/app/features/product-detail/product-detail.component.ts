@@ -60,18 +60,19 @@ export class ProductDetailComponent implements OnInit {
   }
 
   addToCart(): void {
+    /*
     if (!this.product || this.isAddingToCart) return;
 
     this.isAddingToCart = true;
-    this.cartService.addToCart(this.product.id, this.quantity).subscribe({
+    this.cartService.add().subscribe({
       next: () => {
         this.isAddingToCart = false;
-        // Show success message or navigate to cart
       },
       error: () => {
         this.isAddingToCart = false;
       },
     });
+    */
   }
 
   buyNow(): void {

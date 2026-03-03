@@ -29,12 +29,12 @@ export class HomeComponent implements OnInit {
   }
 
   loadData(): void {
-    // Get Products
     this.productService.getAll().subscribe({
       next: (products) => {
         this.featuredProducts = products.data.slice(0, 8);
+        this.isLoading = false;
       },
-      error: (err) => {
+      error: () => {
         this.isLoading = false;
       },
     });

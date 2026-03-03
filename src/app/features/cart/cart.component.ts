@@ -1,24 +1,28 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { CartService } from '../../core/services/cart.service';
+import { CartItemService } from '../../core/services/cart-item.service';
 import { Cart, CartItem } from '../../core/models/cart.model';
 import { LoadingComponent } from '../../shared/components/loading/loading.component';
 import { EmptyStateComponent } from '../../shared/components/empty-state/empty-state.component';
+import { CartService } from '../../core/services/cart.service';
 
 @Component({
   selector: 'app-cart',
   standalone: true,
   imports: [CommonModule, RouterModule, LoadingComponent, EmptyStateComponent],
   templateUrl: './cart.component.html',
-  styleUrl: './cart.component.scss'
+  styleUrl: './cart.component.scss',
 })
 export class CartComponent implements OnInit {
   cart: Cart | null = null;
   isLoading = true;
   isUpdating = false;
 
-  constructor(private cartService: CartService) {}
+  constructor(
+    private cartItemService: CartItemService,
+    private cartService: CartService,
+  ) {}
 
   ngOnInit(): void {
     this.loadCart();
@@ -26,14 +30,14 @@ export class CartComponent implements OnInit {
 
   loadCart(): void {
     this.isLoading = true;
-    this.cartService.getCart().subscribe({
+    this.cartService.getAll().subscribe({
       next: (cart) => {
-        this.cart = cart;
+        this.cart = cart.data[0];
         this.isLoading = false;
       },
       error: () => {
         this.isLoading = false;
-      }
+      },
     });
   }
 
@@ -44,27 +48,27 @@ export class CartComponent implements OnInit {
     }
 
     this.isUpdating = true;
-    this.cartService.updateQuantity(item.productId, quantity).subscribe({
+    this.cartService.updateQuantity(item.id, quantity).subscribe({
       next: () => {
         this.loadCart();
         this.isUpdating = false;
       },
       error: () => {
         this.isUpdating = false;
-      }
+      },
     });
   }
 
-  removeItem(productId: number): void {
+  removeItem(cartItemId: number): void {
     this.isUpdating = true;
-    this.cartService.removeFromCart(productId).subscribe({
+    this.cartItemService.delete(cartItemId).subscribe({
       next: () => {
         this.loadCart();
         this.isUpdating = false;
       },
       error: () => {
         this.isUpdating = false;
-      }
+      },
     });
   }
 

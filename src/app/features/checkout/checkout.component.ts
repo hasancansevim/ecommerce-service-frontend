@@ -14,7 +14,7 @@ import { EmptyStateComponent } from '../../shared/components/empty-state/empty-s
   standalone: true,
   imports: [CommonModule, RouterModule, ReactiveFormsModule, LoadingComponent, EmptyStateComponent],
   templateUrl: './checkout.component.html',
-  styleUrl: './checkout.component.scss'
+  styleUrl: './checkout.component.scss',
 })
 export class CheckoutComponent implements OnInit {
   checkoutForm!: FormGroup;
@@ -27,7 +27,7 @@ export class CheckoutComponent implements OnInit {
     private cartService: CartService,
     private orderService: OrderService,
     private authService: AuthService,
-    private router: Router
+    private router: Router,
   ) {}
 
   ngOnInit(): void {
@@ -54,23 +54,23 @@ export class CheckoutComponent implements OnInit {
       paymentMethod: ['card', [Validators.required]],
       cardNumber: ['', [Validators.required]],
       cardExpiry: ['', [Validators.required]],
-      cardCVC: ['', [Validators.required]]
+      cardCVC: ['', [Validators.required]],
     });
   }
 
   loadCart(): void {
     this.isLoading = true;
-    this.cartService.getCart().subscribe({
+    this.cartService.getAll().subscribe({
       next: (cart) => {
-        this.cart = cart;
-        if (!cart || !cart.cartItems || cart.cartItems.length === 0) {
+        this.cart = cart.data[0];
+        if (!cart || !cart.data || cart.data.length === 0) {
           this.router.navigate(['/cart']);
         }
         this.isLoading = false;
       },
       error: () => {
         this.isLoading = false;
-      }
+      },
     });
   }
 
@@ -84,6 +84,7 @@ export class CheckoutComponent implements OnInit {
   }
 
   onSubmit(): void {
+    /*
     if (this.checkoutForm.invalid || this.isSubmitting) return;
 
     this.isSubmitting = true;
@@ -96,7 +97,8 @@ export class CheckoutComponent implements OnInit {
       },
       error: () => {
         this.isSubmitting = false;
-      }
+      },
     });
+    */
   }
 }

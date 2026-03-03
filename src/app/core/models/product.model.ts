@@ -9,7 +9,7 @@ export interface Product {
   storeId: number;
   categoryId: number;
   description?: string;
-  image_url?: string;
+  imageUrl?: string;
   createdAt?: Date;
   updatedAt?: Date;
 }

@@ -1,114 +1,115 @@
 <div class="product-detail-page">
   @if (isLoading) {
-  <div class="container">
-    <app-loading></app-loading>
-  </div>
+    <div class="container">
+      <app-loading></app-loading>
+    </div>
   } @else if (!product) {
-  <div class="container">
-    <div class="not-found">
-      <h2>Product not found</h2>
-      <a routerLink="/products" class="btn btn-primary">Back to Products</a>
+    <div class="container">
+      <div class="not-found">
+        <h2>Product not found</h2>
+        <a routerLink="/products" class="btn btn-primary">Back to Products</a>
+      </div>
     </div>
-  </div>
   } @else {
-  <div class="container">
-    <nav class="breadcrumb">
-      <a routerLink="/">Home</a>
-      <span>/</span>
-      <a routerLink="/products">Products</a>
-      <span>/</span>
-      <span>{{ product.name }}</span>
-    </nav>
+    <div class="container">
+      <nav class="breadcrumb">
+        <a routerLink="/">Home</a>
+        <span>/</span>
+        <a routerLink="/products">Products</a>
+        <span>/</span>
+        <span>{{ product.name }}</span>
+      </nav>
 
-    <div class="product-detail">
-      <!-- Product Images -->
-      <div class="product-images">
-        <div class="main-image">
-          <img [src]="product.image_url || '/assets/placeholder-product.jpg'" [alt]="product.name" />
-        </div>
-      </div>
-
-      <!-- Product Info -->
-      <div class="product-info">
-        <h1 class="product-name">{{ product.name }}</h1>
-
-        <div class="product-price-section">
-          @if (hasDiscount) {
-          <div class="price-row">
-            <span class="current-price">${{ product.price | number:'1.2-2' }}</span>
-            <span class="original-price">${{ product.basePrice | number:'1.2-2' }}</span>
-            <span class="discount-badge">-{{ discountPercentage }}%</span>
+      <div class="product-detail">
+        <!-- Product Images -->
+        <div class="product-images">
+          <div class="main-image">
+            <img [src]="product.imageUrl || '/assets/placeholder-product.jpg'" [alt]="product.name" />
           </div>
-          } @else {
-          <span class="current-price">${{ product.price | number:'1.2-2' }}</span>
-          }
         </div>
 
-        <div class="product-description">
-          <p>{{ product.description || 'No description available.' }}</p>
-        </div>
+        <!-- Product Info -->
+        <div class="product-info">
+          <h1 class="product-name">{{ product.name }}</h1>
 
-        <div class="product-stock">
-          @if (product.stockQuantity > 0) {
-          <span class="stock-available">✓ In Stock ({{ product.stockQuantity }} available)</span>
-          } @else {
-          <span class="stock-unavailable">✗ Out of Stock</span>
-          }
-        </div>
-
-        <div class="product-actions">
-          <div class="quantity-selector">
-            <button class="quantity-btn" (click)="decreaseQuantity()" [disabled]="quantity <= 1">-</button>
-            <span class="quantity-value">{{ quantity }}</span>
-            <button class="quantity-btn" (click)="increaseQuantity()"
-              [disabled]="quantity >= product.stockQuantity">+</button>
+          <div class="product-price-section">
+            @if (hasDiscount) {
+              <div class="price-row">
+                <span class="current-price">${{ product.price | number:'1.2-2' }}</span>
+                <span class="original-price">${{ product.basePrice | number:'1.2-2' }}</span>
+                <span class="discount-badge">-{{ discountPercentage }}%</span>
+              </div>
+            } @else {
+              <span class="current-price">${{ product.price | number:'1.2-2' }}</span>
+            }
           </div>
 
-          <div class="action-buttons">
-            <button class="btn btn-primary btn-large" [disabled]="product.stockQuantity === 0 || isAddingToCart"
-              (click)="addToCart()">
-              @if (isAddingToCart) {
-              <span>Adding...</span>
-              } @else {
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path
-                  d="M3 3h2l.4 2M7 13h10l-4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-8 2a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"
-                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <div class="product-description">
+            <p>{{ product.description || 'No description available.' }}</p>
+          </div>
+
+          <div class="product-stock">
+            @if (product.stockQuantity > 0) {
+              <span class="stock-available">✓ In Stock ({{ product.stockQuantity }} available)</span>
+            } @else {
+              <span class="stock-unavailable">✗ Out of Stock</span>
+            }
+          </div>
+
+          <div class="product-actions">
+            <div class="quantity-selector">
+              <button class="quantity-btn" (click)="decreaseQuantity()" [disabled]="quantity <= 1">-</button>
+              <span class="quantity-value">{{ quantity }}</span>
+              <button class="quantity-btn" (click)="increaseQuantity()" [disabled]="quantity >= product.stockQuantity">+</button>
+            </div>
+
+            <div class="action-buttons">
+              <button
+                class="btn btn-primary btn-large"
+                [disabled]="product.stockQuantity === 0 || isAddingToCart"
+                (click)="addToCart()"
+              >
+                @if (isAddingToCart) {
+                  <span>Adding...</span>
+                } @else {
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M3 3h2l.4 2M7 13h10l-4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-8 2a2 2 0 1 1-4 0 2 2 0 0 1 4 0z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Add to Cart</span>
+                }
+              </button>
+              <button
+                class="btn btn-outline btn-large"
+                [disabled]="product.stockQuantity === 0"
+                (click)="buyNow()"
+              >
+                Buy Now
+              </button>
+            </div>
+          </div>
+
+          <div class="product-features">
+            <div class="feature-item">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <span>Add to Cart</span>
-              }
-            </button>
-            <button class="btn btn-outline btn-large" [disabled]="product.stockQuantity === 0" (click)="buyNow()">
-              Buy Now
-            </button>
-          </div>
-        </div>
-
-        <div class="product-features">
-          <div class="feature-item">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
-            <span>Free Shipping</span>
-          </div>
-          <div class="feature-item">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
-            <span>30-Day Returns</span>
-          </div>
-          <div class="feature-item">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
-            <span>Secure Payment</span>
+              <span>Free Shipping</span>
+            </div>
+            <div class="feature-item">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>30-Day Returns</span>
+            </div>
+            <div class="feature-item">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Secure Payment</span>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
   }
 </div>

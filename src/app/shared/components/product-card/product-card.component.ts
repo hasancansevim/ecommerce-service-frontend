@@ -22,12 +22,20 @@ export class ProductCardComponent {
     if (this.isAddingToCart) return;
 
     this.isAddingToCart = true;
-    this.cartService.addToCart(this.product.id, 1).subscribe({
-      next: () => {
+
+    const cartItemPayload = {
+      productId: this.product.id,
+      quantity: 1,
+    };
+
+    this.cartService.add(cartItemPayload as any).subscribe({
+      next: (response) => {
         this.isAddingToCart = false;
+        console.log('Sepete başarıyla eklendi!', response);
       },
-      error: () => {
+      error: (err) => {
         this.isAddingToCart = false;
+        console.error('Sepete eklerken hata oluştu:', err);
       },
     });
   }
